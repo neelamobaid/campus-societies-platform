@@ -2,6 +2,7 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const { z } = require('zod');
 const User = require('../models/User');
+const jwt = require('jsonwebtoken');
 
 const router = express.Router();
 
@@ -29,6 +30,29 @@ router.post('/register', async (req, res) => {
     }
     throw error;
   }
+});
+
+const loginSchema = z.object({
+  email: z.string().trim().toLowerCase(),
+  password: z.string().min(1).max(72),
+});
+
+router.post('/login', async (req, res) => {
+  const result = loginSchema.safeParse(req.body);
+  if (!result.success) {
+    return res.status(400).json({ message: 'Enter your email and password' });
+  }
+
+  const { email, password } = result.data;
+  const user = await User.findOne({ email });
+  const passwordMatches = user && (await bcrypt.compare(password, user.passwordHash));
+
+  if (!passwordMatches) {
+    return res.status(401).json({ message: 'Wrong email or password' });
+  }
+
+  const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: '1d' });
+  res.json({ token, user: { id: user._id, name: user.name, role: user.role } });
 });
 
 module.exports = router;
