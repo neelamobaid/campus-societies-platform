@@ -3,7 +3,7 @@ const bcrypt = require('bcrypt');
 const { z } = require('zod');
 const User = require('../models/User');
 const jwt = require('jsonwebtoken');
-const { requireAuth } = require('../middleware/auth');
+const { requireAuth, requireRole } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -58,5 +58,8 @@ router.post('/login', async (req, res) => {
 router.get('/me', requireAuth, (req, res) => {
   res.json({ user: req.user });
 });
-
+// Temporary: only here to test requireRole. We will delete it later.
+router.get('/admin-check', requireAuth, requireRole('superAdmin'), (req, res) => {
+  res.json({ message: `Welcome, ${req.user.name}. You are a super admin.` });
+});
 module.exports = router;
