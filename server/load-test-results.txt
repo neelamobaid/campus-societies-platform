@@ -33,3 +33,20 @@ Promotion test, 2026-12-06T12:07:18.626Z
   Seat counter in database: 10 (seats: 10)
   RESULT: PASS, first ten in line promoted in order, nobody twice
 
+Load test, 2026-12-06T12:45:16.110Z
+  Students: 200, seats: 50, time: 14.22s
+  Got a confirmed seat: 50
+  Put on the waitlist: 150
+  Other results: 0
+  Seat counter in database: 50
+  Confirmed records: 50, waitlisted records: 150
+  RESULT: PASS, never oversold
+
+Promotion test, 2026-12-06T12:45:42.605Z
+  People: 30, seats: 10, cancellations at once: 10 of 10
+  Confirmed afterwards (person numbers): 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
+  Still waiting: 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+  Cancelled: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+  Seat counter in database: 10 (seats: 10)
+  RESULT: PASS, first ten in line promoted in order, nobody twice
+

@@ -5,6 +5,7 @@ const Event = require('../models/Event');
 const Registration = require('../models/Registration');
 const { requireAuth } = require('../middleware/auth');
 const { promoteFromWaitlist } = require('../services/waitlist');
+const { actionLimiter } = require('../middleware/rateLimits');
 
 const router = express.Router();
 
@@ -31,7 +32,7 @@ async function clearCancelled(userId, eventId) {
 }
 
 // Register for an event (confirmed if a seat is free, otherwise waitlisted)
-router.post('/', requireAuth, async (req, res) => {
+router.post('/', requireAuth, actionLimiter, async (req, res) => {
   const result = registerSchema.safeParse(req.body);
   if (!result.success) {
     return res.status(400).json({ message: 'Send a valid eventId' });
@@ -122,7 +123,7 @@ router.get('/mine', requireAuth, async (req, res) => {
 });
 
 // Cancel my registration. If it held a seat, the first person in line gets it.
-router.post('/:id/cancel', requireAuth, async (req, res) => {
+router.post('/:id/cancel', requireAuth, actionLimiter, async (req, res) => {
   if (!mongoose.isValidObjectId(req.params.id)) {
     return res.status(404).json({ message: 'Registration not found' });
   }
