@@ -1,21 +1,21 @@
-import { useEffect, useState } from 'react'
+import { Routes, Route } from 'react-router-dom'
+import Navbar from './components/Navbar'
+import Home from './pages/Home'
+import Login from './pages/Login'
+import Register from './pages/Register'
 
 export default function App() {
-  const [status, setStatus] = useState('checking...')
-
-  useEffect(() => {
-    fetch('/api/health')
-      .then((response) => response.json())
-      .then((data) => setStatus(data.status))
-      .catch(() => setStatus('server not reachable'))
-  }, [])
-
   return (
-    <main className="min-h-screen bg-pink-50 flex items-center justify-center">
-      <div className="rounded-2xl bg-white p-8 shadow-md text-center">
-        <h1 className="text-2xl font-semibold text-purple-900">Campus Societies</h1>
-        <p className="mt-2 text-gray-600">Server says: {status}</p>
-      </div>
-    </main>
+    <div className="min-h-screen bg-pink-50">
+      <Navbar />
+      <main className="mx-auto max-w-3xl px-4 py-8">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="*" element={<p className="text-gray-600">Page not found</p>} />
+        </Routes>
+      </main>
+    </div>
   )
 }
