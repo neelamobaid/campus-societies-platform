@@ -1,0 +1,9 @@
+Load test, 2026-12-06T11:34:44.900Z
+  Students: 200, seats: 50, time: 6.75s
+  Got a seat (201): 50
+  Told "full" (409): 150
+  Other results: 0
+  Seat counter in database: 50
+  Confirmed registration records: 50
+  RESULT: PASS, never oversold
+
