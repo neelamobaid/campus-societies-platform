@@ -56,39 +56,46 @@ async function run() {
     console.log(`Sending ${PEOPLE} registrations at once for ${SEATS} seats...`);
     const startedAt = Date.now();
 
-    const statuses = await Promise.all(
+        const results = await Promise.all(
       tokens.map((token) =>
         fetch(`${BASE_URL}/api/registrations`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
           body: JSON.stringify({ eventId: String(event._id) }),
         })
-          .then((response) => response.status)
-          .catch(() => 'network error')
+          .then(async (response) => {
+            const body = await response.json().catch(() => ({}));
+            return { code: response.status, status: body.status };
+          })
+          .catch(() => ({ code: 'network error' }))
       )
     );
 
     const seconds = ((Date.now() - startedAt) / 1000).toFixed(2);
-    const count = (code) => statuses.filter((s) => s === code).length;
-    const registered = count(201);
-    const refusedFull = count(409);
-    const other = PEOPLE - registered - refusedFull;
+    const confirmed = results.filter((r) => r.code === 201 && r.status === 'confirmed').length;
+    const waitlisted = results.filter((r) => r.code === 201 && r.status === 'waitlisted').length;
+    const other = PEOPLE - confirmed - waitlisted;
 
     // Check the database itself, not just what the server replied
     const finalEvent = await Event.findById(event._id);
     const confirmedRecords = await Registration.countDocuments({ event: event._id, status: 'confirmed' });
+    const waitlistedRecords = await Registration.countDocuments({ event: event._id, status: 'waitlisted' });
 
     const passed =
-      registered === SEATS && finalEvent.confirmedCount === SEATS && confirmedRecords === SEATS && other === 0;
+      confirmed === SEATS &&
+      finalEvent.confirmedCount === SEATS &&
+      confirmedRecords === SEATS &&
+      waitlistedRecords === PEOPLE - SEATS &&
+      other === 0;
 
     const report = [
       `Load test, ${new Date().toISOString()}`,
       `  Students: ${PEOPLE}, seats: ${SEATS}, time: ${seconds}s`,
-      `  Got a seat (201): ${registered}`,
-      `  Told "full" (409): ${refusedFull}`,
+      `  Got a confirmed seat: ${confirmed}`,
+      `  Put on the waitlist: ${waitlisted}`,
       `  Other results: ${other}`,
       `  Seat counter in database: ${finalEvent.confirmedCount}`,
-      `  Confirmed registration records: ${confirmedRecords}`,
+      `  Confirmed records: ${confirmedRecords}, waitlisted records: ${waitlistedRecords}`,
       `  RESULT: ${passed ? 'PASS, never oversold' : 'FAIL'}`,
       '',
     ].join('\n');

@@ -11,6 +11,18 @@ const registerSchema = z.object({
   eventId: z.string().refine((id) => mongoose.isValidObjectId(id), 'Invalid event'),
 });
 
+// Place in the queue: 1 = first in line
+async function waitlistPosition(registration) {
+  return Registration.countDocuments({
+    event: registration.event,
+    status: 'waitlisted',
+    $or: [
+      { queuedAt: { $lt: registration.queuedAt } },
+      { queuedAt: registration.queuedAt, _id: { $lte: registration._id } },
+    ],
+  });
+}
+
 router.post('/', requireAuth, async (req, res) => {
   const result = registerSchema.safeParse(req.body);
   if (!result.success) {
@@ -42,7 +54,21 @@ router.post('/', requireAuth, async (req, res) => {
     if (existing.registrationDeadline <= new Date()) {
       return res.status(409).json({ message: 'Registration for this event has closed' });
     }
-    return res.status(409).json({ message: 'This event is full' });
+        // The event is active and open, so it must be full: join the waitlist
+    try {
+      const registration = await Registration.create({
+        user: req.user._id,
+        event: existing._id,
+        status: 'waitlisted',
+      });
+      const position = await waitlistPosition(registration);
+      return res.status(201).json({ ...registration.toObject(), position });
+    } catch (error) {
+      if (error.code === 11000) {
+        return res.status(409).json({ message: 'You are already registered for this event' });
+      }
+      throw error;
+    }
   }
 
   // Step 2: record who holds the seat

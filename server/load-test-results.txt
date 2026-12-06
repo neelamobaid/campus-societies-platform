@@ -7,3 +7,12 @@ Load test, 2026-12-06T11:34:44.900Z
   Confirmed registration records: 50
   RESULT: PASS, never oversold
 
+Load test, 2026-12-06T11:45:06.581Z
+  Students: 200, seats: 50, time: 9.13s
+  Got a confirmed seat: 50
+  Put on the waitlist: 150
+  Other results: 0
+  Seat counter in database: 50
+  Confirmed records: 50, waitlisted records: 150
+  RESULT: PASS, never oversold
+
