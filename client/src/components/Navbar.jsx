@@ -7,9 +7,14 @@ export default function Navbar() {
   return (
     <header className="bg-white shadow-sm">
       <nav className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-        <Link to="/" className="text-lg font-semibold text-purple-900">
-          Campus Societies
-        </Link>
+        <div className="flex items-center gap-4">
+            <Link to="/" className="text-lg font-semibold text-purple-900">
+                Campus Societies
+            </Link>
+            <Link to="/societies" className="text-sm text-purple-900 hover:underline">
+                Societies
+            </Link>
+        </div>
         <div className="flex items-center gap-4 text-sm">
           {loading ? null : user ? (
             <>
