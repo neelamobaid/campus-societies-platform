@@ -1,1 +1,37 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Bento canvas + ink */
+  --color-canvas: #F4F4F0;
+  --color-ink: #111111;
+  --color-ink-soft: #444444;
+
+  /* CSP Club palette */
+  --color-csp-berry: #9E1B55;
+  --color-csp-teal: #0F7C70;
+  --color-csp-orange: #F7963B;
+
+  /* EMC palette */
+  --color-emc-yellow: #FFD426;
+  --color-emc-red: #C82828;
+  --color-emc-blue: #5CB3F2;
+  --color-emc-green: #6EC955;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}

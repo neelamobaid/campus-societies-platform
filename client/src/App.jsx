@@ -7,17 +7,24 @@ import Societies from './pages/Societies'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-pink-50">
+    <div className="min-h-screen bg-[#F4F4F0] text-[#111111] font-sans">
       <Navbar />
-      <main className="mx-auto max-w-3xl px-4 py-8">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/societies" element={<Societies />} />
-          <Route path="*" element={<p className="text-gray-600">Page not found</p>} />
-        </Routes>
-      </main>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/societies" element={<Societies />} />
+        <Route
+          path="*"
+          element={
+            <div className="mx-auto max-w-6xl px-4 py-16 text-center">
+              <p className="font-display text-2xl font-extrabold text-[#111111]">
+                Page not found
+              </p>
+            </div>
+          }
+        />
+      </Routes>
     </div>
   )
 }
