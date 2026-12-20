@@ -37,9 +37,14 @@ export default function Navbar() {
             </Link>
           )}
           {isAdmin && (
-            <Link to="/admin/events/new" className={linkClass('/admin/events/new')}>
-              Create event
-            </Link>
+            <>
+              <Link to="/admin/events" className={linkClass('/admin/events')}>
+                Manage events
+              </Link>
+              <Link to="/admin/events/new" className={linkClass('/admin/events/new')}>
+                Create event
+              </Link>
+            </>
           )}
         </div>
 

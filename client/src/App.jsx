@@ -6,6 +6,7 @@ import Register from './pages/Register'
 import Societies from './pages/Societies'
 import MyRegistrations from './pages/MyRegistrations'
 import CreateEvent from './pages/CreateEvent'
+import AdminEvents from './pages/AdminEvents'
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/societies" element={<Societies />} />
         <Route path="/registrations" element={<MyRegistrations />} />
+        <Route path="/admin/events" element={<AdminEvents />} />
         <Route path="/admin/events/new" element={<CreateEvent />} />
         <Route
           path="*"
