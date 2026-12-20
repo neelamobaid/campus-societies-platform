@@ -4,6 +4,8 @@ import { useAuth } from '../AuthContext'
 export default function Navbar() {
   const { user, loading, logout } = useAuth()
   const { pathname } = useLocation()
+  const isAdmin =
+    user?.role === 'societyAdmin' || user?.role === 'superAdmin'
 
   function linkClass(path) {
     const active = pathname === path
@@ -25,13 +27,18 @@ export default function Navbar() {
           <span>Campus Societies</span>
         </Link>
 
-        <div className="order-3 flex w-full items-center gap-5 sm:order-2 sm:mr-auto sm:ml-4 sm:w-auto">
+        <div className="order-3 flex w-full flex-wrap items-center gap-x-5 gap-y-1.5 sm:order-2 sm:mr-auto sm:ml-4 sm:w-auto">
           <Link to="/societies" className={linkClass('/societies')}>
             Societies
           </Link>
           {user && (
             <Link to="/registrations" className={linkClass('/registrations')}>
               My registrations
+            </Link>
+          )}
+          {isAdmin && (
+            <Link to="/admin/events/new" className={linkClass('/admin/events/new')}>
+              Create event
             </Link>
           )}
         </div>
