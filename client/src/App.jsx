@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Societies from './pages/Societies'
+import MyRegistrations from './pages/MyRegistrations'
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/societies" element={<Societies />} />
+        <Route path="/registrations" element={<MyRegistrations />} />
         <Route
           path="*"
           element={
